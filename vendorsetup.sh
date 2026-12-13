@@ -81,6 +81,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
         export FOX_BASH_TO_SYSTEM_BIN=1
 	export FOX_DELETE_AROMAFM=1
         export OF_UNMOUNT_SDCARDS_BEFORE_REBOOT=1
+	export FOX_LOCAL_CALLBACK_SCRIPT="${FOX_MANIFEST_ROOT:-$(pwd)}/device/realme/nashc/fox_callback.sh"
 	
 	# let's see what are our build VARs
 	if [ -n "$FOX_BUILD_LOG_FILE" -a -f "$FOX_BUILD_LOG_FILE" ]; then
