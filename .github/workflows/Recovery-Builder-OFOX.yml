@@ -23,13 +23,13 @@ env:
   BUILD_TARGET: 'recovery'
   FOX_BUILD_DEVICE: 'nashc'
   OF_MAINTAINER: 'Pradeep Dhibar'
-  FOX_MAINTAINER_PATCH_VERSION: '1'
+  FOX_MAINTAINER_PATCH_VERSION: '2'
   ALLOW_MISSING_DEPENDENCIES: 'true'
   LC_ALL: 'C'
 
 jobs:
   build:
-    name: OrangeFox R12.0_1 A12.1
+    name: OrangeFox R12.0_2 A12.1
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -96,7 +96,7 @@ jobs:
 
           export FOX_BUILD_DEVICE="${DEVICE_NAME}"
           export OF_MAINTAINER="Pradeep Dhibar"
-          export FOX_MAINTAINER_PATCH_VERSION="1"
+          export FOX_MAINTAINER_PATCH_VERSION="2"
           export ALLOW_MISSING_DEPENDENCIES=true
           export LC_ALL=C
 
@@ -143,21 +143,22 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: OrangeFox-nashc-${{ env.BUILD_DATE }}-${{ github.run_number }}
-          name: OrangeFox R12.0_1 A12.1 - Realme 8 4G (nashc)
+          name: OrangeFox R12.0_2 A12.1 - Realme 8 4G (nashc)
           generate_release_notes: false
           body: |
             Unofficial OrangeFox Recovery for Realme 8 4G (nashc)
 
             Maintainer: Pradeep Dhibar
-            OrangeFox base: 12.1
+            Original tree & contributor: RipperHybrid (https://github.com/RipperHybrid/TWRP-RMX3085)
+            OrangeFox base: 12.1 (R12.0_2)
             Device tree branch: ${{ github.ref_name }}
             Device tree commit: ${{ github.sha }}
 
-            Tested:
+            Tested & included:
             - Recovery boot
-            - Android 16 encrypted /data decryption
-            - Internal storage
+            - Android 16 encrypted /data decryption & internal storage
             - exFAT MicroSD auto-mount/read/write
+            - Default Dark theme
 
             SHA256 checksums are included in SHA256SUMS.txt.
           files: |

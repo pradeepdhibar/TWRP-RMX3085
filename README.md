@@ -27,6 +27,8 @@
 
 
 ## Credits
+- Original device tree & base work by [RipperHybrid](https://github.com/RipperHybrid) ([RipperHybrid/TWRP-RMX3085](https://github.com/RipperHybrid/TWRP-RMX3085))
+- Fork maintained & updated by [Pradeep Dhibar](https://github.com/pradeepdhibar)
 - Thanks [Crypton](https://t.me/cd_Crypton)
 - Thanks To The Testers For Testing It [Alpha](https://t.me/alpha_ripaaah),[Howwof](https://t.me/HowWof),[Pizza](https://t.me/Monster6x)
 - https://github.com/TeamWin

@@ -23,7 +23,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
 	# Maintaining Info
 	export OF_MAINTAINER="Pradeep Dhibar"
-	export FOX_MAINTAINER_PATCH_VERSION="1"
+	export FOX_MAINTAINER_PATCH_VERSION="2"
 	export FOX_BUILD_TYPE=Unofficial
 	
 	# Device Information
