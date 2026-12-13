@@ -5,6 +5,7 @@ on init
 
 on fs
     install_keyring
+    exec u:r:recovery:s0 root root -- /system/bin/prepdecrypt.sh
 
 on boot
     start health-hal-2-1
@@ -29,9 +30,9 @@ service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry 
     -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin \
     -r /vendor/app/mcRegistry/05120000000000000000000000000000.drbin \
     -r /vendor/app/mcRegistry/020b0000000000000000000000000000.drbin \
-    -r /odm/vendor/app/mcRegistry/05070000000000000000000000000000.drbin \
-    -r /odm/vendor/app/mcRegistry/030b0000000000000000000000000000.drbin \
-    -r /odm/vendor/app/mcRegistry/030c0000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/05070000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/030b0000000000000000000000000000.drbin \
+    -r /vendor/app/mcRegistry/030c0000000000000000000000000000.drbin \
     -r /vendor/app/mcRegistry/07060000000000000000000000007169.drbin \
     -r /vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.drbin \
     -r /vendor/app/mcRegistry/06090000000000000000000000000000.drbin \
@@ -40,7 +41,7 @@ service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry 
     -r /vendor/app/mcRegistry/9073f03a9618383bb1856eb3f990babd.drbin \
     -r /vendor/app/mcRegistry/6b3f5fa0f8cf55a7be2582587d62d63a.drbin \
     -r /vendor/app/mcRegistry/5020170115e016302017012521300000.drbin \
-    -r /odm/vendor/app/mcRegistry/09070000000000000000000000000000.drbin
+    -r /vendor/app/mcRegistry/09070000000000000000000000000000.drbin
     user root
     group root
     disabled
@@ -64,11 +65,12 @@ service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
     disabled
     seclabel u:r:recovery:s0
 
-on property:hwservicemanager.ready=true
+on property:hwservicemanager.ready=true && property:crypto.ready=1
     start hal_cryptoeng_oppo
     start mobicore
     start keymaster-4-0
     start gatekeeper-1-0
+    start keystore2
 
 on property:ro.crypto.state=unsupported
     stop mobicore
